@@ -1,0 +1,76 @@
+{
+  "name": "Noel Lines",
+  "headline": "Senior Software Engineer — Platform Engineering · DevSecOps · Agentic AI",
+  "contact": [
+    { "label": "Email", "value": "nlines@gmail.com", "href": "mailto:nlines@gmail.com" },
+    { "label": "LinkedIn", "value": "linkedin.com/in/noel-lines", "href": "https://www.linkedin.com/in/noel-lines/" },
+    { "label": "Website", "value": "noellines.com", "href": "https://www.noellines.com" }
+  ],
+  "summary": "Senior software engineer with over a decade of experience, now focused on platform engineering, DevSecOps and agentic AI. Builds the infrastructure, CI/CD pipelines and AI-driven security automation that engineering teams depend on, including Terraform-managed AWS and Databricks infrastructure and agentic vulnerability-remediation tools. Deep C#/.NET background plus Python, with a consistent record of modernizing legacy systems without disrupting the business.",
+  "experience": [
+    {
+      "role": "Senior Software Engineer",
+      "company": "Nasdaq (eVestment, a Nasdaq company)",
+      "period": "Sep 2018 – Present",
+      "groups": [
+        {
+          "heading": "Platform Engineering & Cloud Services (2025 – Present)",
+          "bullets": [
+            "Built the remediation and communication layer for two agentic AI security tools running in GitLab CI: automated merge requests for AI-generated vulnerability fixes, Jira ticket creation and Microsoft Teams alerts.",
+            "Implemented risk-based ticketing for security findings so critical and high findings are always ticketed regardless of volume caps, plus auto-closing of tickets for resolved findings and per-team severity counts for burn-down tracking.",
+            "Implemented the move to hosted Claude CLI as the tools' default remediation engine, with configurable models.",
+            "Initiated and led an effort to make repositories AI-ready, adopting shared skills and agents instead of building them from scratch.",
+            "Built the AWS infrastructure (ECS, RDS) for the team's Backstage developer portal in Terraform; contributed to the service catalog, its CLI and asynchronous publishing via Lambda and S3; resolved a major incident in which an expired auth token blocked access to the platform.",
+            "Delivered infrastructure as code for AWS, Databricks and Datadog (PrivateLink networking, workspace provisioning, Unity Catalog onboarding) and added code signing and security scanning to shared CI pipelines."
+          ]
+        },
+        {
+          "heading": "Developer Experience (2024 – 2025)",
+          "bullets": [
+            "Migrated repositories from Bitbucket to GitLab during an org-wide migration; built shared GitLab CI templates for PyPI packages, PowerShell modules and application deployments, plus a generator for scaffolding new pipelines."
+          ]
+        },
+        {
+          "heading": "Analytics & Core Platform (2018 – 2024)",
+          "bullets": [
+            "During the decomposition of eVestment's monolith into .NET microservices, built the API layer for a feature-flag service backed by AWS SSM Parameter Store, enabling incremental cutover from the monolith.",
+            "Built the C# DynamoDB data layer, with optimistic concurrency, and Vue UI components for a client-facing analytics dashboard for asset managers.",
+            "Migrated multiple production search services (product, firm and private search) to Elasticsearch 6; contributed to rebuilding document storage on S3 and DynamoDB and to JWT-based authentication.",
+            "Delivered features over a three-year integration for a major institutional investment consultant: partner-database performance, client onboarding flows, datafeed imports and data-integrity fixes.",
+            "Built quantitative analytics features (factor scoring, historical tilts, Excel export); migrated a currency microservice to .NET 6; shipped security fixes including blocking infected files from the document repository."
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Software Engineer",
+      "company": "Perficient Digital",
+      "period": "Jan 2015 – Sep 2018",
+      "bullets": [
+        "Built service-oriented Web API solutions and a commercial product-data website redesign (.NET MVC, AngularJS) with Elasticsearch-backed product search.",
+        "Built the REST API and an Azure Media Services transcoding job for a social video-sharing iOS app; configured and managed its Azure hosting.",
+        "Set up TeamCity and Octopus Deploy for automated multi-environment deployments; maintained an ETL process migrating legacy data into the new service architecture."
+      ]
+    },
+    {
+      "role": "Software Developer",
+      "company": "Waffle House",
+      "period": "Jan 2013 – Jan 2015",
+      "bullets": [
+        "Developed and maintained corporate HR and payroll systems across C#/ASP.NET MVC, SQL Server/SSIS and AS400 (COBOL, CL); reworked the UI of the company intranet and internal website."
+      ]
+    }
+  ],
+  "skills": [
+    { "label": "Cloud & infrastructure", "items": "AWS (ECS, Lambda, S3, DynamoDB, RDS, SSM, PrivateLink), Terraform, Azure, Docker, Databricks, Datadog" },
+    { "label": "DevSecOps & CI/CD", "items": "GitLab CI/CD, code signing, vulnerability-remediation automation, TeamCity, Octopus Deploy" },
+    { "label": "AI tooling", "items": "agentic workflows, Claude CLI, LLM-based code review, GitHub Copilot" },
+    { "label": "Developer platform", "items": "Backstage, service catalogs, internal CLIs, shared pipeline templates, feature flags" },
+    { "label": "Languages", "items": "C#/.NET, Python, JavaScript/Vue, SQL, PowerShell" },
+    { "label": "Data & search", "items": "Elasticsearch, DynamoDB, SQL Server" }
+  ],
+  "education": [
+    { "degree": "B.S., Computer Game Design and Development", "detail": "(minors in Computer Science and Software Engineering) — Southern Polytechnic State University" },
+    { "degree": "A.S., Computer Science", "detail": "— Georgia Perimeter College" }
+  ]
+}
