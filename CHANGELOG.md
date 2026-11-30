@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - About page: the years-of-experience figure is calculated from a start year instead of being typed in, and it corrects itself in the visitor's browser each January, even before the site is rebuilt. The last career-path step is now dated 2026.
 - Home "What I do" cards reworded to be punchier: the first now covers applications as well as platforms, the AI card is widened from security to agentic AI in general, and the third says "legacy applications".
 - Link previews: a fuller site description of about 150 characters, up from 60, and an author tag, after LinkedIn's Post Inspector flagged the short description and the missing author.
+- Header nav order is now Home, Projects, About, Contact, putting the work ahead of the story. About stays reachable from Home through a new "More about me" link beside the "What I do" heading.
 
 ### Fixed
 

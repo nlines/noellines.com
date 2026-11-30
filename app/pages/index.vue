@@ -35,9 +35,19 @@ const featuredProjects = projects.filter(project => project.featured)
        The closing call to action now lives in the site footer. The page also
        needs this height for the hero's scroll-driven motion. -->
   <section class="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
-    <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
-      What I do
-    </h2>
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
+        What I do
+      </h2>
+      <!-- About comes after Projects in the nav, and nothing else on Home links
+           to it, so point to it from here. -->
+      <NuxtLink
+        to="/about"
+        class="rounded-sm text-sm font-medium text-amber-700 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-primary"
+      >
+        More about me
+      </NuxtLink>
+    </div>
 
     <!-- From `md` up each card spans two rows of the list's grid (title, then
          body) and inherits them as a subgrid, so the bodies line up across

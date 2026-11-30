@@ -3,8 +3,8 @@ import { Menu, X } from '@lucide/vue'
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
 
