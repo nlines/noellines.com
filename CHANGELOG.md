@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home: a "What I do" section of three cards and a closing "Get in touch" band with email and LinkedIn buttons, replacing the placeholder section.
 - Projects page: ten projects, most recent first, each with a period, a short summary and tech tags, described generically with no employer product names. The project data lives in one file and a shared card draws both this page and a three-project "What I've built" teaser on Home.
 - About page core tools: fourteen tools in alphabetical order, each with a tooltip describing the tool. The chips are focusable, so keyboard and screen-reader users get the descriptions too.
+- Résumé page at `/resume`, linked from the site footer rather than the header nav: the résumé as a readable page with "Download PDF" and "Word (.docx)" buttons, trimmed to the same rules as the rest of the site (no phone number, location, team or usage figures, or internal tool names). The text lives in one data file; the PDF and Word files in `public/downloads/` (lower-case names) are generated from it. The page carries a robots `noindex` tag, and the downloads a `noindex` header, so they stay out of search results.
+- The closing "Get in touch" band moved from Home into the site footer, so it appears on every page, and gained a "Résumé" button beside Email and LinkedIn.
 
 ### Changed
 
@@ -42,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - About page: the years-of-experience figure is calculated from a start year instead of being typed in, and it corrects itself in the visitor's browser each January, even before the site is rebuilt. The last career-path step is now dated 2026.
 - Home "What I do" cards reworded to be punchier: the first now covers applications as well as platforms, the AI card is widened from security to agentic AI in general, and the third says "legacy applications".
 - Link previews: a fuller site description of about 150 characters, up from 60, and an author tag, after LinkedIn's Post Inspector flagged the short description and the missing author.
+- Header nav order is now Home, Projects, About, Contact, putting the work ahead of the story. About stays reachable from Home through a new "More about me" link beside the "What I do" heading.
 
 ### Fixed
 

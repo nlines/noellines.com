@@ -29,6 +29,14 @@ export default defineNuxtConfig({
     },
   },
 
+  routeRules: {
+    // The résumé downloads are for people who are sent the link, so keep them
+    // out of search results. A header is the way to do that for files, which
+    // have no HTML head to carry a robots meta tag (the /resume page itself
+    // uses a robots meta tag).
+    '/downloads/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
