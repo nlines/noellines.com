@@ -62,12 +62,12 @@
     }
   ],
   "skills": [
-    { "label": "Cloud & infrastructure", "items": "AWS (ECS, Lambda, S3, DynamoDB, RDS, SSM, PrivateLink), Terraform, Azure, Docker, Databricks, Datadog" },
+    { "label": "Cloud & Infrastructure", "items": "AWS (ECS, Lambda, S3, DynamoDB, RDS, SSM, PrivateLink), Terraform, Azure, Docker, Databricks, Datadog" },
     { "label": "DevSecOps & CI/CD", "items": "GitLab CI/CD, code signing, vulnerability-remediation automation, TeamCity, Octopus Deploy" },
-    { "label": "AI tooling", "items": "agentic workflows, Claude CLI, LLM-based code review, GitHub Copilot" },
-    { "label": "Developer platform", "items": "Backstage, service catalogs, internal CLIs, shared pipeline templates, feature flags" },
+    { "label": "AI Tooling", "items": "agentic workflows, Claude CLI, LLM-based code review, GitHub Copilot" },
+    { "label": "Developer Platform", "items": "Backstage, service catalogs, internal CLIs, shared pipeline templates, feature flags" },
     { "label": "Languages", "items": "C#/.NET, Python, JavaScript/Vue, SQL, PowerShell" },
-    { "label": "Data & search", "items": "Elasticsearch, DynamoDB, SQL Server" }
+    { "label": "Data & Search", "items": "Elasticsearch, DynamoDB, SQL Server" }
   ],
   "education": [
     { "degree": "B.S., Computer Game Design and Development", "detail": "(minors in Computer Science and Software Engineering) — Southern Polytechnic State University" },
