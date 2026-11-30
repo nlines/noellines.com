@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { buttonVariants } from '@/components/ui/button'
-
 // Home gets the full tagline as its whole title; the site-wide
 // `%s · Noel Lines` template would turn it into "…· Noel Lines".
 useHead({
@@ -28,17 +26,14 @@ const highlights = [
 
 // The three projects marked `featured` in app/utils/projects.ts, most recent first.
 const featuredProjects = projects.filter(project => project.featured)
-
-const email = contacts.find(c => c.label === 'Email')
-const linkedin = contacts.find(c => c.label === 'LinkedIn')
 </script>
 
 <template>
   <HomeHero />
 
-  <!-- Below the hero: three outcome cards, a teaser of three projects, then a
-       closing call to action. The page also needs this height for the hero's
-       scroll-driven motion. -->
+  <!-- Below the hero: three outcome cards, then a teaser of three projects.
+       The closing call to action now lives in the site footer. The page also
+       needs this height for the hero's scroll-driven motion. -->
   <section class="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
     <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
       What I do
@@ -82,34 +77,5 @@ const linkedin = contacts.find(c => c.label === 'LinkedIn')
         <ProjectCard :project="project" />
       </li>
     </ul>
-  </section>
-
-  <section class="border-t border-border bg-card/50">
-    <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-16 sm:py-20 md:flex-row md:items-center md:justify-between">
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
-          Get in touch
-        </h2>
-        <p class="mt-2 text-muted-foreground">
-          Reach me by email or on LinkedIn.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-3">
-        <a v-if="email" :href="email.href" :class="buttonVariants()">
-          Email me
-        </a>
-        <a
-          v-if="linkedin"
-          :href="linkedin.href"
-          target="_blank"
-          rel="noopener noreferrer"
-          :class="buttonVariants({ variant: 'outline' })"
-        >
-          LinkedIn
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </div>
-    </div>
   </section>
 </template>

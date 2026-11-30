@@ -32,6 +32,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Projects page: ten projects, most recent first, each with a period, a short summary and tech tags, described generically with no employer product names. The project data lives in one file and a shared card draws both this page and a three-project "What I've built" teaser on Home.
 - About page core tools: fourteen tools in alphabetical order, each with a tooltip describing the tool. The chips are focusable, so keyboard and screen-reader users get the descriptions too.
 - Résumé page at `/resume`, linked from the site footer rather than the header nav: the résumé as a readable page with "Download PDF" and "Word (.docx)" buttons, trimmed to the same rules as the rest of the site (no phone number, location, team or usage figures, or internal tool names). The text lives in one data file; the PDF and Word files in `public/downloads/` (lower-case names) are generated from it. The page carries a robots `noindex` tag, and the downloads a `noindex` header, so they stay out of search results.
+- The closing "Get in touch" band moved from Home into the site footer, so it appears on every page, and gained a "Résumé" button beside Email and LinkedIn.
 
 ### Changed
 
