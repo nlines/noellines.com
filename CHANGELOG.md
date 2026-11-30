@@ -44,5 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Home hero portrait no longer crops out the face at the narrow end of the tablet breakpoint (about 768px wide); its horizontal position is now computed from the hero's size instead of being fixed.
+- Header and footer content now line up with the hero and the Home sections on wide screens. They used a narrower width, so the logo sat about 64px in from the headline.
 
 [Unreleased]: https://github.com/nlines/noellines.com/compare/main...HEAD

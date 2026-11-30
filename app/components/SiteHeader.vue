@@ -50,7 +50,7 @@ watch(() => route.path, () => {
 
 <template>
   <header class="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur">
-    <div class="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
+    <div class="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
       <NuxtLink
         to="/"
         class="rounded-md text-base font-semibold tracking-tight transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
@@ -97,7 +97,7 @@ watch(() => route.path, () => {
       id="site-nav-mobile"
       class="border-t border-border sm:hidden"
     >
-      <ul class="mx-auto w-full max-w-5xl px-3 py-2">
+      <ul class="mx-auto w-full max-w-6xl px-3 py-2">
         <li v-for="link in links" :key="link.to">
           <NuxtLink
             :to="link.to"
