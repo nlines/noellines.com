@@ -12,9 +12,11 @@ const linkedin = contacts.find(c => c.label === 'LinkedIn')
 
 <template>
   <footer>
-    <!-- A closing call to action on every page. -->
+    <!-- A closing call to action on every page. Text and buttons sit side by
+         side only from `lg`: with three buttons, `md` is too narrow to hold
+         them on one row beside the text, so they wrapped onto a second row. -->
     <div class="border-t border-border bg-card/50">
-      <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-16 sm:py-20 md:flex-row md:items-center md:justify-between">
+      <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
             Get in touch
@@ -24,7 +26,7 @@ const linkedin = contacts.find(c => c.label === 'LinkedIn')
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-wrap gap-3 lg:shrink-0">
           <a v-if="email" :href="email.href" :class="buttonVariants()">
             Email me
           </a>
