@@ -82,23 +82,29 @@
 }
 
 .dark {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
+  --background: #141413; /* the page, a warm charcoal */
+  --foreground: #faf9f5; /* headings and primary text */
+  /* Card surface presets, from least to most contrast against the page.
+     To change how cards look, point --card at a different one below; nothing
+     else needs editing. The popover (tooltips) follows the card. */
+  --card-subtle: #1a1918; /* quietest card */
+  --card-standard: #1f1e1d; /* default card */
+  --card-raised: #262624; /* lightest card */
+  --card: var(--card-standard);
+  --card-foreground: #faf9f5;
+  --popover: var(--card);
+  --popover-foreground: #faf9f5;
   --primary: oklch(66.6% 0.179 58.318);
   --primary-foreground: oklch(27.9% 0.077 45.635);
-  --secondary: oklch(0.268 0.007 34.298);
-  --secondary-foreground: oklch(0.985 0.001 106.423);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
+  --secondary: #262624; /* secondary surfaces */
+  --secondary-foreground: #faf9f5;
+  --muted: #262624; /* muted surfaces */
+  --muted-foreground: #c8c6bc; /* body copy: a warm grey, softer than the headings */
   --accent: oklch(41.4% 0.112 45.904);
   --accent-foreground: oklch(96.2% 0.059 95.617);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  --border: #30302e; /* borders */
+  --input: #3d3d3a; /* input outlines */
   --ring: oklch(66.6% 0.179 58.318);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
