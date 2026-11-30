@@ -6,12 +6,15 @@ const siteUrl = 'https://www.noellines.com'
 const route = useRoute()
 
 const title = 'Noel Lines - Engineer, Builder, Technologist'
-const description = 'Portfolio of Noel Lines: engineer, builder and technologist.'
+// Long enough (over 100 characters) for LinkedIn's Post Inspector, and with no
+// figure such as years of experience that would go stale.
+const description = 'Noel Lines is a senior software engineer who builds applications, platforms and agentic AI tooling. Browse selected projects and the career behind them.'
 const imageUrl = `${siteUrl}/images/og-image.jpg`
 const imageAlt = 'Noel Lines, with the words Engineer, Builder, Technologist.'
 
 useSeoMeta({
   description,
+  author: 'Noel Lines',
   ogSiteName: 'Noel Lines',
   ogType: 'website',
   ogTitle: title,
