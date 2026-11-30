@@ -8,21 +8,21 @@ useHead({
   titleTemplate: '%s',
 })
 
-// Each title is a verb phrase that completes the "What I do" heading, then one
-// plain sentence of proof. Kept general, with no internal tool names and no
-// team or usage figures.
+// Each title is a verb phrase that completes the "What I do" heading, followed
+// by a short assertive statement and one line of proof. Kept general, with no
+// internal tool names and no team or usage figures.
 const highlights = [
   {
     title: 'Build the foundations.',
-    body: 'The infrastructure, pipelines and tooling that let other engineers ship with confidence.',
+    body: 'Applications and platforms that engineering teams rely on. Infrastructure as code, shared pipelines and developer tooling, secure by design.',
   },
   {
     title: 'Put AI to work.',
-    body: 'Security agents that find vulnerabilities, propose the fixes and raise the tickets and alerts, so people can focus on the problems that need them.',
+    body: 'Agentic AI that does real engineering work. Review, remediation and repository readiness, built into the pipelines engineers already use.',
   },
   {
     title: 'Modernize without the drama.',
-    body: 'Legacy systems migrated and rebuilt while the business keeps running.',
+    body: 'Legacy applications, modernized in steps. The business keeps running the whole way.',
   },
 ]
 
