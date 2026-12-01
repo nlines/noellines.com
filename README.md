@@ -62,6 +62,10 @@ pnpm run preview
 
 Checkout the [deployment documentation](https://nuxt.com/docs/getting-started/deployment#presets) for more information.
 
+## Scripts
+
+Generators for files that are committed but made outside the Nuxt build (the résumé PDF and Word files, and the link-preview image) live in [`scripts/`](scripts/README.md), with instructions for re-running them.
+
 ## Commit Conventions
 
 Commits in this project follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):
