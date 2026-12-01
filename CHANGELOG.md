@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Résumé headline now includes Application Development, and the Word download button reads "Download Word (.docx)". The PDF and Word downloads are regenerated to match.
 - Home hero headline: each word (Engineer, Builder, Technologist) turns the primary orange under a mouse pointer. The headline is set in a lighter weight (650) with more line spacing, so the descender of the "g" has room. The headline keeps the arrow cursor rather than the text I-beam. On large screens it is capped a little smaller.
 - About page: removed the "Get in touch" button at the bottom, since the site footer now carries the same call to action on every page.
+- Link-preview image (`og-image.jpg`) redrawn with the headline in Inter at the new weight and spacing, so shared links match the site.
 
 ### Fixed
 
