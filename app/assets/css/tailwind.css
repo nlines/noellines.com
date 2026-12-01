@@ -48,21 +48,25 @@
 
 :root {
   --radius: 0.625rem;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.147 0.004 49.25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.147 0.004 49.25);
+  /* Outline buttons fill with a brighter burnt orange on hover, in both modes.
+     Chips and menu items use --accent, a deeper brown-orange. */
+  --button-hover: #973c00;
+  --button-hover-foreground: #fef3c6;
+  --card: #fcf9f4; /* cards sit a touch lighter than the page */
+  --card-foreground: #141413;
+  --popover: var(--card);
+  --popover-foreground: #141413;
   --primary: oklch(66.6% 0.179 58.318);
   --primary-foreground: oklch(27.9% 0.077 45.635);
-  --secondary: oklch(0.97 0.001 106.424);
-  --secondary-foreground: oklch(0.216 0.006 56.043);
-  --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
-  --accent: oklch(96.2% 0.059 95.617);
-  --accent-foreground: oklch(41.4% 0.112 45.904);
+  --secondary: #ece6da; /* secondary surfaces */
+  --secondary-foreground: #141413;
+  --muted: #ece6da; /* muted surfaces */
+  --muted-foreground: #5f5d55; /* body copy: a warm grey, softer than the headings */
+  --accent: oklch(41.4% 0.112 45.904); /* chip and menu hover: a deep brown-orange, as in dark mode */
+  --accent-foreground: oklch(96.2% 0.059 95.617);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.923 0.003 48.717);
-  --input: oklch(0.923 0.003 48.717);
+  --border: #ddd6c8; /* borders */
+  --input: #cec7b7; /* input outlines */
   --ring: oklch(66.6% 0.179 58.318);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -77,8 +81,8 @@
   --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
   --sidebar-border: oklch(0.923 0.003 48.717);
   --sidebar-ring: oklch(0.709 0.01 56.259);
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.147 0.004 49.25);
+  --background: #f7f2e9; /* the page, an eggshell */
+  --foreground: #141413; /* headings and primary text */
 }
 
 .dark {

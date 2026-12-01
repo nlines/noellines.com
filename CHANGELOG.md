@@ -46,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Link previews: a fuller site description of about 150 characters, up from 60, and an author tag, after LinkedIn's Post Inspector flagged the short description and the missing author.
 - Header nav order is now Home, Projects, About, Contact, putting the work ahead of the story. About stays reachable from Home through a new "More about me" link beside the "What I do" heading.
 - Dark theme neutrals moved from the Stone preset to a warmer charcoal: a lighter page background, firmer borders and lighter muted text, with the amber accent unchanged. Card backgrounds are three named presets (`--card-subtle`, `--card-standard`, `--card-raised`) in `tailwind.css`, and `--card` points at one of them, so changing how cards look is a one-line edit.
+- Light theme neutrals moved from the Stone preset to a warm eggshell: a cream page background with slightly lighter cards, warm greys for surfaces and borders, and darker body text for better contrast. The hover colour on the About chips and menu items is now the same deep brown-orange in both themes instead of yellow, and the outline buttons (LinkedIn, Résumé, Get in touch) fill with a burnt orange on hover in both themes. Header nav links turn orange on hover.
 
 ### Fixed
 

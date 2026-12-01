@@ -65,7 +65,7 @@ watch(() => route.path, () => {
             :key="link.to"
             :to="link.to"
             class="relative rounded-md px-3 py-2 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            :class="isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'"
+            :class="isActive(link.to) ? 'text-foreground' : 'text-muted-foreground hover:text-amber-700 dark:hover:text-primary'"
           >
             {{ link.label }}
             <span
@@ -101,7 +101,7 @@ watch(() => route.path, () => {
         <li v-for="link in links" :key="link.to">
           <NuxtLink
             :to="link.to"
-            class="block rounded-md px-3 py-2 text-sm transition-colors"
+            class="block rounded-md px-3 py-2 text-sm"
             :class="isActive(link.to)
               ? 'bg-accent text-accent-foreground'
               : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'"
