@@ -91,19 +91,39 @@ fix: correct off-by-one error in pagination
 docs: update setup instructions in README
 ```
 
-This also maps directly onto [Semantic Versioning](https://semver.org/) when deciding the next `version` for the [Release Process](#release-process) below: `fix` → patch, `feat` → minor, any breaking change → major.
+Commit types hint at the size of a change, but this site is versioned at milestones rather than per commit; see the [Release Process](#release-process) below for what counts as a major, minor or patch version.
 
 ## Release Process
 
-This project tracks changes in [CHANGELOG.md](CHANGELOG.md), following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Changes land under `[Unreleased]` as they're made.
+This project tracks changes in [CHANGELOG.md](CHANGELOG.md), following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Changes land under `[Unreleased]` as they're made, and each release gets a git tag and a GitHub Release.
 
-To cut a release:
+### What gets a version
 
-1. Bump `version` in `package.json` (following [Semantic Versioning](https://semver.org/)) if it hasn't already been bumped.
-2. In `CHANGELOG.md`, rename `[Unreleased]` to `[<version>] - <YYYY-MM-DD>` and add a fresh empty `[Unreleased]` section above it.
-3. Update the compare links at the bottom of `CHANGELOG.md`.
-4. Commit, then tag the release:
+Versions mark milestones, not every merge. They follow [Semantic Versioning](https://semver.org/) as a naming convention (a personal site has no API to break):
+
+- **Major** (`v2.0.0`): a redesign or a structural overhaul of the site.
+- **Minor** (`v1.1.0`): a new page, section or feature.
+- **Patch** (`v1.0.1`): only when a fixed point is wanted after a round of small fixes. It's fine to skip these.
+
+### Cutting a release
+
+Releases go through a normal pull request, so `main` stays protected and the site builds like any other change.
+
+1. On a branch from `main`, bump `version` in `package.json`.
+2. In `CHANGELOG.md`, rename `[Unreleased]` to `[<version>] - <YYYY-MM-DD>` (ISO date) and add a fresh empty `[Unreleased]` section above it.
+3. Update the links at the bottom of `CHANGELOG.md`: point `[Unreleased]` at `compare/v<version>...HEAD`, and add a `[<version>]` link to `releases/tag/v<version>` (or a `compare/v<previous>...v<version>` link once there is a previous tag).
+4. Open the pull request as `chore(release): v<version>` and merge it.
+5. Sync `main`, then tag **the merge commit** with an annotated tag and push it:
    ```bash
-   git tag v<version>
+   git checkout main && git pull --ff-only
+   git tag -a v<version> -m "v<version>"
    git push origin v<version>
    ```
+6. Publish a GitHub Release from the tag, with that version's changelog section as the notes. Use the GitHub web UI (**Releases > Draft a new release**, choose the tag, paste the notes, **Publish release**) or the CLI:
+   ```bash
+   gh release create v<version> --title "v<version>" --notes-file <file-with-the-changelog-section>
+   ```
+
+### Going back to a release
+
+`git checkout v<version>` rebuilds the site as it was at that tag. To compare milestones, use `git diff v1.0.0..v2.0.0` or GitHub's compare view.
