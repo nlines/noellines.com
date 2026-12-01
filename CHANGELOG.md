@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Light theme neutrals moved from the Stone preset to a warm eggshell: a cream page background with slightly lighter cards, warm greys for surfaces and borders, and darker body text for better contrast. The hover colour on the About chips and menu items is now the same deep brown-orange in both themes instead of yellow, and the outline buttons (LinkedIn, Résumé, Get in touch) fill with a burnt orange on hover in both themes. Header nav links turn orange on hover.
 - Résumé headline now includes Application Development, and the Word download button reads "Download Word (.docx)". The PDF and Word downloads are regenerated to match.
 - Home hero headline: each word (Engineer, Builder, Technologist) turns the primary orange under a mouse pointer. The headline is set in a lighter weight (650) with more line spacing, so the descender of the "g" has room. The headline keeps the arrow cursor rather than the text I-beam.
+- About page: removed the "Get in touch" button at the bottom, since the site footer now carries the same call to action on every page.
 
 ### Fixed
 
