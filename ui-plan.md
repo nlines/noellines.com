@@ -11,15 +11,15 @@ Working notes for this site's theme and design decisions. Living document — up
 
 ## Navigation
 
-- Pages: **Home, About/Bio, Projects/Portfolio, Contact/Links.**
-- Nav pattern: **simple top nav** — a horizontal header/nav bar linking to each section. Standard pattern that scales fine for this page count (4).
+- Pages: **Home, About/Bio, Projects/Portfolio, Contact/Links.** A fifth page, **Résumé** (`/resume`), is linked from the site footer rather than the header nav, and is marked `noindex`.
+- Nav pattern: **simple top nav** — a horizontal header/nav bar linking to each section. Standard pattern that scales fine for this page count (4). Order: Home, Projects, About, Contact.
 
 ## Theme
 
-- Base color: **Stone** (shadcn-vue's warmer, earthy neutral) — drives grays/backgrounds/borders across all components.
+- Base color: **Stone** (shadcn-vue's warmer, earthy neutral) was the starting preset. **Superseded for the neutrals:** both themes now use custom warm neutrals, a charcoal for dark and an eggshell for light. See the two neutral decisions at the end of the Decisions Log.
 - Light/dark mode: **both, with a toggle.** Respects system preference by default, user can override. Needs a color-mode strategy at implementation time (e.g. `@nuxtjs/color-mode`) paired with shadcn's light/dark CSS variable sets.
-- Typography: **Inter** (webfont, loaded via Google Fonts) — `shadcn-vue init` defaulted to this rather than prompting. Originally planned as system font stack; keeping Inter for now since it's already wired in, may revisit in a later design pass.
-- Accent/brand color: **Amber** (warm accent, sets `--primary`/`--accent`/`--ring`). Pairs with Stone's warm undertone; used for links, buttons, focus states. Implemented in [app/assets/css/tailwind.css](app/assets/css/tailwind.css) using real Tailwind v4 amber OKLCH values (amber-600/amber-950 in light mode, amber-400/amber-950 in dark mode for primary; amber-100/amber-900 and amber-900/amber-100 for accent) — not part of shadcn's `init` prompts, set manually post-init.
+- Typography: **Inter** (webfont, loaded via Google Fonts) — `shadcn-vue init` defaulted to this rather than prompting. It was imported but never applied until `--font-sans` was pointed at it, so the site showed the system font; it now renders in Inter. Loaded as a 400–700 variable range (one file for all weights), which allows in-between weights such as the hero headline's 650.
+- Accent/brand color: **Amber** (warm accent, sets `--primary`/`--accent`/`--ring`). Pairs with Stone's warm undertone; used for links, buttons, focus states. Implemented in [app/assets/css/tailwind.css](app/assets/css/tailwind.css) using real Tailwind v4 amber OKLCH values, set manually post-init (not part of shadcn's `init` prompts). Primary is amber-600 with amber-950 text in both modes. The hover accent used by chips and menu items is a deep brown-orange (`#7b3306` with cream text) in both modes, and outline buttons fill with a brighter burnt orange (`#973c00`) on hover, through `--button-hover`.
 - Border radius / component shape: **shadcn default, `--radius: 0.625rem`.** Balanced, moderate rounding; no reason found to deviate from the out-of-the-box value.
 
 ## Implementation Plan
@@ -82,7 +82,7 @@ Reach for `shadcn-vue add` only when a component's styling is substantial
 enough to be worth inheriting. Both the nav menu and this theme toggle were
 built this way, which is why the component budget below remains untouched.
 
-### Phase 4 — Page content
+### Phase 4 — Page content ✅ done
 
 - Home: intro/hero
 - About: bio prose
@@ -91,23 +91,25 @@ built this way, which is why the component budget below remains untouched.
 
 **shadcn components needed: 0–2** (`card`, `badge`), both optional and easily hand-rolled.
 
+Built with **zero**: plain Tailwind for the cards and tags. Also added: a shared `ProjectCard` with the project data in one file, a Résumé page generated from one data file, and a closing call to action in the site footer.
+
 ### Hero direction
 
 The Home hero is a large portrait with an oversized headline overlapping it, on a **dark-first** design. Dark is the primary design target; light mode is supported but secondary.
 
 - **Layout:** portrait anchored to one side, giant bold headline overlapping the figure. The header stays a solid bar above it.
-- **Portrait:** a full photo rather than a cutout. Its own background is already near-black, so it is faded into the page with gradients (and an image mask on the left edge) instead of being masked out. Right-anchored on desktop so the headline overlaps the arm and shoulder, not the face. The hero is forced dark in every mode for now; the light-mode treatment still needs its own decision.
+- **Portrait:** a full photo rather than a cutout. Its own background is already near-black, so it is faded into the page with gradients (and an image mask on the left edge) instead of being masked out. Right-anchored on desktop so the headline overlaps the arm and shoulder, not the face. The hero is forced dark in every mode by design: the portrait is a dark, warm-lit photo and would fade into a light page.
 - **Motion:** CSS only, no animation library. Scroll-driven animations (`animation-timeline: scroll()` / `view()`) are supported in all three engines by default: Chrome 115, Safari 26 and Firefox 159 (current stable is 160, per MDN's compat data). Older Firefox will not animate, so it is a progressive enhancement: content must be fully visible with no animation, wrap rules in `@supports (animation-timeline: scroll())`, and honour `prefers-reduced-motion`.
 - **Fallback:** a more conservative hero — a dark, single-accent layout with a framed portrait at lower right and the headline beside it rather than over it. The retreat position if the overlapping-headline approach gets out of hand.
 - **Deferred:** alternating section bands and a masonry Projects grid. The grid needs real project imagery.
 
-Status: scaffold built with the portrait and the headline "Engineer / Builder / Technologist". Inter stays for the headline; a condensed display face was considered and deferred. Still open: the light-mode treatment, the header over the photo in light mode, and the section bands below the hero.
+Status: built, with the portrait and the headline "Engineer / Builder / Technologist" in Inter at weight 650. Each word turns the primary orange under a mouse pointer. A condensed display face and Sora were both tried and dropped in favour of Inter. Still open: how the translucent header looks over the photo in light mode, and the section bands below the hero.
 
 ### Cost of the shadcn workaround
 
 Every `shadcn-vue add` needs a follow-up `pnpm run fix:shadcn-extends` (see [README.md](README.md) for the full explanation — it's an architectural limitation of `@vue/compiler-sfc`, not a bug awaiting a fix upstream).
 
-Totalling the phases above: **4–6 more `add` calls over the life of this site**, essentially all front-loaded into the initial build. The friction scales with the number of shadcn components, and a personal site needs very few — most of the work here is layout, typography, and Tailwind utilities, which are unaffected. That count is the number to weigh against any future proposal to re-platform.
+Totalling the phases above: **4–6 more `add` calls over the life of this site**, essentially all front-loaded into the initial build. In practice none have been needed since `Button`, so that figure is a ceiling. The friction scales with the number of shadcn components, and a personal site needs very few — most of the work here is layout, typography, and Tailwind utilities, which are unaffected. That count is the number to weigh against any future proposal to re-platform.
 
 ### Second-order cost: the ignored props become undeclared
 
@@ -133,9 +135,9 @@ The warnings are dev-only (stripped from production builds), so this is noise ra
 <!-- As choices are made, record them here with a short rationale. -->
 
 - **Component library: shadcn-nuxt (not Nuxt UI).** Chosen for code ownership (components copied into repo, not black-boxed in `node_modules`) and to avoid running two overlapping Tailwind/Reka UI-based systems side by side.
-- **Base color: Stone.**
+- **Base color: Stone.** Superseded for the neutrals by the dark and light neutral decisions below; Stone was the starting preset.
 - **Light/dark mode: both, with a toggle.** Standard expectation for a modern personal site; shadcn's theming is built around CSS variables per mode.
-- **Typography: Inter (webfont), not system stack as originally planned.** `shadcn-vue init` defaulted to Inter without prompting; kept it rather than reverting, revisit later if desired.
+- **Typography: Inter (webfont), not system stack as originally planned.** `shadcn-vue init` defaulted to Inter without prompting; kept it rather than reverting, revisit later if desired. It turned out not to be applied; see the Inter decision below.
 - **Accent/brand color: Amber.** Warm accent to pair with Stone; sets `--primary`/`--accent`/`--ring` manually post-init (not a CLI prompt), using real Tailwind v4 amber OKLCH values.
 - **Border radius: shadcn default (`0.625rem`).** No case found for deviating from the default.
 - **Pages: Home, About/Bio, Projects/Portfolio, Contact/Links.** Nav pattern: simple top nav.
@@ -147,3 +149,18 @@ The warnings are dev-only (stripped from production builds), so this is noise ra
 - **Hero scroll motion is CSS only.** Verified rather than assumed: scroll-driven animations are in Chrome 115, Safari 26 and Firefox 159 by default. Treated as progressive enhancement behind `@supports`, with `prefers-reduced-motion` honoured. No animation library.
 - **Dark neutrals: warm charcoal instead of the Stone preset.** Page background `#141413`, text `#faf9f5`, solid borders `#30302e`, muted text `#c8c6bc`; the amber accent is unchanged. Card backgrounds are three named presets (`--card-subtle`, `--card-standard`, `--card-raised`) with `--card` pointing at `standard` (`#1f1e1d`); to change them, edit that one line in `tailwind.css`. The hero photo needed no extra blending layer.
 - **Light neutrals: warm eggshell instead of the Stone preset.** Page background `#f7f2e9`, cards `#fcf9f4`, text `#141413`, muted text `#5f5d55` (5.9:1 on the page, 5.3:1 on the quiet surface), borders `#ddd6c8`. The hover colour for chips and menu items matches dark mode, a deep brown-orange (`#7b3306`) with cream text (`#fef3c6`), in place of yellow. Outline buttons use a separate burnt orange, `#973c00` with `#fef3c6` text, on hover in both themes (`--button-hover` in `tailwind.css`). Small amber text on the page stays `amber-700`, which is 4.5:1 on the eggshell; a warmer page would need `amber-800`.
+- **Inter is actually applied, as a 400–700 variable range.** The font was imported but `--font-sans` never pointed at it, so every visitor saw their system font. `--font-sans` now starts with Inter, and the Google Fonts import requests the range `wght@400..700`, which costs the same download as four fixed weights and allows true in-between weights.
+- **Hero headline: Inter at weight 650, no display face.** Sora was tried and dropped; the same weight, spacing and size tweaks were applied to Inter instead. Line height 1.12, tracking `-0.04em`, size capped at 8.5rem on large screens. Each word turns the primary orange on hover, and the headline keeps the arrow cursor.
+- **Nav order: Home, Projects, About, Contact.** Work before story; About stays reachable from Home through a "More about me" link.
+- **Résumé page at `/resume`, linked from the footer, `noindex`.** Public content follows two rules: no phone number or location, and no team or usage figures or internal tool names. The text lives in one data file and the PDF and Word downloads are generated from it.
+- **Closing call to action lives in the footer,** so it appears on every page. The About page's own button was removed as redundant.
+- **Link-preview image (`og-image.jpg`) is redrawn when the headline's look changes,** so shared links match the site. Platforms refresh their cached copy on their own schedule; the URL is not versioned.
+- **Releases are tagged milestones, not every merge.** SemVer-style tags (`v1.0.0`) on `main`, with major for a redesign, minor for a new page or feature, and patch only when a fixed point is wanted. Dates in the changelog are ISO (`YYYY-MM-DD`). Each tag gets a GitHub Release. The steps are in the README's Release Process.
+
+## Open items
+
+- **Light-mode review:** Home, About and Projects are reviewed. Contact, Résumé, the mobile menu and the footer are not.
+- **Header over the photo in light mode:** the translucent header turns a murky grey over the hero portrait. Accepted for now.
+- **Footer year:** computed at build time, so it shows the old year after 1 January until the next deploy.
+- **Résumé and link-preview generators:** the scripts that make the PDF, the Word file and the link-preview image are not in the repo yet.
+- **Section bands and a masonry Projects grid:** deferred. The grid needs real project imagery.
