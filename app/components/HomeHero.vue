@@ -77,7 +77,7 @@ import { buttonVariants } from '@/components/ui/button'
            line, and the `hover:` variant only applies on devices that hover.
            `cursor-default` keeps the arrow pointer over the words instead of the
            text I-beam. -->
-      <h1 class="hero-headline cursor-default text-[clamp(3.25rem,11.5vw,9.5rem)] leading-[1.12] font-[650] tracking-[-0.04em] text-balance">
+      <h1 class="hero-headline cursor-default text-[clamp(3.25rem,11.5vw,8.5rem)] leading-[1.12] font-[650] tracking-[-0.04em] text-balance">
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Engineer</span>
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Builder</span>
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Technologist</span>
