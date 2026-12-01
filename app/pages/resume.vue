@@ -51,7 +51,7 @@ const docxUrl = '/downloads/noel-lines-resume.docx'
           Download PDF
         </a>
         <a :href="docxUrl" download :class="buttonVariants({ variant: 'outline' })">
-          Word (.docx)
+          Download Word (.docx)
         </a>
       </div>
     </header>
@@ -148,6 +148,15 @@ const docxUrl = '/downloads/noel-lines-resume.docx'
   header.sticky,
   footer {
     display: none !important;
+  }
+
+  /* The page behind the résumé is dark when the site is in dark mode, so make
+     it white too, or the dark text would print on a dark sheet. */
+  html,
+  body,
+  #__nuxt,
+  #__nuxt > div {
+    background: #fff !important;
   }
 
   .resume-doc {
