@@ -93,3 +93,6 @@ sw.*
 
 # Vercel
 .vercel
+
+# Python virtual environment for scripts/resume
+.venv
