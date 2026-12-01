@@ -48,11 +48,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dark theme neutrals moved from the Stone preset to a warmer charcoal: a lighter page background, firmer borders and lighter muted text, with the amber accent unchanged. Card backgrounds are three named presets (`--card-subtle`, `--card-standard`, `--card-raised`) in `tailwind.css`, and `--card` points at one of them, so changing how cards look is a one-line edit.
 - Light theme neutrals moved from the Stone preset to a warm eggshell: a cream page background with slightly lighter cards, warm greys for surfaces and borders, and darker body text for better contrast. The hover colour on the About chips and menu items is now the same deep brown-orange in both themes instead of yellow, and the outline buttons (LinkedIn, Résumé, Get in touch) fill with a burnt orange on hover in both themes. Header nav links turn orange on hover.
 - Résumé headline now includes Application Development, and the Word download button reads "Download Word (.docx)". The PDF and Word downloads are regenerated to match.
+- Home hero headline: each word (Engineer, Builder, Technologist) turns the primary orange under a mouse pointer. The headline is set in a lighter weight (650) with more line spacing, so the descender of the "g" has room. The headline keeps the arrow cursor rather than the text I-beam. On large screens it is capped a little smaller.
+- About page: removed the "Get in touch" button at the bottom, since the site footer now carries the same call to action on every page.
 
 ### Fixed
 
 - Home hero portrait no longer crops out the face at the narrow end of the tablet breakpoint (about 768px wide); its horizontal position is now computed from the hero's size instead of being fixed.
 - Header and footer content now line up with the hero and the Home sections on wide screens. They used a narrower width, so the logo sat about 64px in from the headline.
 - Printing or saving the résumé as a PDF from dark mode no longer produces a dark page: the page behind the résumé is now white in print.
+- The site now renders in Inter, as intended. The font was imported but never applied, so visitors saw their system font instead. The résumé PDF is regenerated to match.
 
 [Unreleased]: https://github.com/nlines/noellines.com/compare/main...HEAD

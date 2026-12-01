@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
-import { buttonVariants } from '@/components/ui/button'
 
 usePageTitle('About')
 
@@ -130,11 +129,5 @@ const tools = [
         </li>
       </ul>
     </TooltipProvider>
-
-    <div class="mt-12">
-      <NuxtLink to="/contact" :class="buttonVariants()">
-        Get in touch
-      </NuxtLink>
-    </div>
   </section>
 </template>
