@@ -74,8 +74,10 @@ import { buttonVariants } from '@/components/ui/button'
       <!-- Sized to overlap the portrait on desktop; each role breaks onto its
            own line. Each word turns the primary orange under a mouse pointer.
            `w-fit` keeps the hover area to the word itself rather than the full
-           line, and the `hover:` variant only applies on devices that hover. -->
-      <h1 class="hero-headline text-[clamp(3.25rem,11.5vw,9.5rem)] leading-[1.12] font-[650] tracking-[-0.04em] text-balance">
+           line, and the `hover:` variant only applies on devices that hover.
+           `cursor-default` keeps the arrow pointer over the words instead of the
+           text I-beam. -->
+      <h1 class="hero-headline cursor-default text-[clamp(3.25rem,11.5vw,9.5rem)] leading-[1.12] font-[650] tracking-[-0.04em] text-balance">
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Engineer</span>
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Builder</span>
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Technologist</span>
