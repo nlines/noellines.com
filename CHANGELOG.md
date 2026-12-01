@@ -54,5 +54,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Home hero portrait no longer crops out the face at the narrow end of the tablet breakpoint (about 768px wide); its horizontal position is now computed from the hero's size instead of being fixed.
 - Header and footer content now line up with the hero and the Home sections on wide screens. They used a narrower width, so the logo sat about 64px in from the headline.
 - Printing or saving the résumé as a PDF from dark mode no longer produces a dark page: the page behind the résumé is now white in print.
+- The site now renders in Inter, as intended. The font was imported but never applied, so visitors saw their system font instead. The résumé PDF is regenerated to match.
 
 [Unreleased]: https://github.com/nlines/noellines.com/compare/main...HEAD
