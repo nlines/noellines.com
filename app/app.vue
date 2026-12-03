@@ -1,13 +1,12 @@
 <script setup lang="ts">
-// Open Graph / Twitter card tags, so a shared link (LinkedIn, Slack, iMessage,
-// X...) unfurls with the portrait card. Crawlers need absolute URLs, and
-// `noellines.com` redirects to `www`, so the canonical origin is the www one.
+// Open Graph and Twitter card tags, so a shared link unfurls with the portrait
+// card. Crawlers need absolute URLs, and `noellines.com` redirects to `www`.
 const siteUrl = 'https://www.noellines.com'
 const route = useRoute()
 
 const title = 'Noel Lines - Engineer, Builder, Technologist'
-// Long enough (over 100 characters) for LinkedIn's Post Inspector, and with no
-// figure such as years of experience that would go stale.
+// Over 100 characters, which LinkedIn's Post Inspector expects. No figures that
+// would go stale.
 const description = 'Noel Lines is a senior software engineer who builds applications, platforms and agentic AI tooling. Browse selected projects and the career behind them.'
 const imageUrl = `${siteUrl}/images/og-image.jpg`
 const imageAlt = 'Noel Lines, with the words Engineer, Builder, Technologist.'

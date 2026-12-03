@@ -1,7 +1,6 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap');
 
-/* app/assets/css/tailwind.css */
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -93,9 +92,8 @@
   --background: #141413; /* the page, a warm charcoal */
   --band: #0e0e0d; /* a section band, set darker than the page so the cards on it stand out */
   --foreground: #faf9f5; /* headings and primary text */
-  /* Card surface presets, from least to most contrast against the page.
-     To change how cards look, point --card at a different one below; nothing
-     else needs editing. The popover (tooltips) follows the card. */
+  /* Card surface presets, from least to most contrast against the page. Point
+     --card at one of them; the popover follows the card. */
   --card-subtle: #1a1918; /* quietest card */
   --card-standard: #1f1e1d; /* default card */
   --card-raised: #262624; /* lightest card */

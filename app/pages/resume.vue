@@ -2,9 +2,9 @@
 import data from '~/data/resume.json'
 import { buttonVariants } from '@/components/ui/button'
 
-// The résumé text lives in app/data/resume.json. This page renders it, and the
-// PDF and Word downloads in public/downloads/ are generated from the same file, so
-// the three stay in step as long as they are regenerated together.
+// The text lives in app/data/resume.json. The PDF and Word downloads in
+// public/downloads/ are generated from the same file, so regenerate all three
+// together.
 interface Job {
   role: string
   company: string
@@ -17,8 +17,7 @@ const resume = data as typeof data & { experience: Job[] }
 
 usePageTitle('Résumé')
 
-// Kept out of search results: the page and its downloads are for people who
-// are sent the link (the downloads are also marked noindex in nuxt.config.ts).
+// Kept out of search results. The downloads are marked noindex in nuxt.config.ts.
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
 
 const pdfUrl = '/downloads/noel-lines-resume.pdf'
@@ -137,9 +136,8 @@ const docxUrl = '/downloads/noel-lines-resume.docx'
   margin-top: 0.5rem;
 }
 
-/* Printing (and the PDF, which is printed from this page): drop the site
-   header and footer, and use dark text on white whichever theme is showing,
-   since dark mode's light text would vanish on paper. */
+/* Printing, which is also how the PDF is made: hide the site header and footer
+   and use dark text on white in either theme. */
 @media print {
   @page {
     margin: 14mm 16mm;
@@ -150,8 +148,8 @@ const docxUrl = '/downloads/noel-lines-resume.docx'
     display: none !important;
   }
 
-  /* The page behind the résumé is dark when the site is in dark mode, so make
-     it white too, or the dark text would print on a dark sheet. */
+  /* The page behind is dark in dark mode; make it white so the text doesn't
+     print on a dark sheet. */
   html,
   body,
   #__nuxt,

@@ -3,13 +3,9 @@ import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRo
 
 usePageTitle('About')
 
-// Whole years of experience since January 2012. The start is a January, so
-// the count rises by one on each 1 January.
-//
-// The page is prerendered, so the HTML carries the figure from the day of the
-// build. `useState` hands that same value to the browser, so hydration sees no
-// difference, and `onMounted` then swaps in the figure for the visitor's clock.
-// A stale build therefore corrects itself without a hydration mismatch.
+// Whole years since January 2012, so the count rises each 1 January. The
+// prerendered HTML carries the build-day figure. `useState` hands it to the
+// browser so hydration matches, then `onMounted` swaps in the visitor's figure.
 const careerStartYear = 2012
 const currentYears = () => new Date().getFullYear() - careerStartYear
 const yearsOfExperience = useState('years-of-experience', currentYears)
@@ -17,8 +13,8 @@ onMounted(() => {
   yearsOfExperience.value = currentYears()
 })
 
-// The career arc, oldest first. Each step is one job on the résumé; the last
-// is the current one and gets the accent rule.
+// Career arc, oldest first, one job per step. The last is current and gets the
+// accent rule.
 const path = [
   { year: '2013', title: 'Corporate systems', detail: 'HR and payroll software' },
   { year: '2015', title: 'Consulting', detail: 'Websites, APIs and cloud apps on Azure' },
@@ -27,8 +23,7 @@ const path = [
   { year: '2026', title: 'Platform and AI', detail: 'Infrastructure as code and security agents' },
 ]
 
-// Kept in alphabetical order. Each description says what the tool is, not how
-// much I have used it, and shows in a tooltip on hover or keyboard focus.
+// Alphabetical. Each description shows in a tooltip on hover or keyboard focus.
 const tools = [
   { name: 'AWS', description: 'Amazon\'s cloud platform' },
   { name: 'Azure', description: 'Microsoft\'s cloud platform' },

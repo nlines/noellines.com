@@ -107,3 +107,4 @@ Why things are the way they are. The current values live in the sections above.
 ## Open items
 
 - **Masonry Projects grid:** deferred. It needs real project imagery.
+- **Route focus management:** nothing moves focus on navigation, so a keyboard user who follows a link lands back at the top of the page. Revisit if focus management is added site-wide.

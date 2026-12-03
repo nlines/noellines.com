@@ -20,20 +20,17 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      // Fully static site. '/' seeds the crawl and the header nav links out
-      // to every other route, so /about, /projects and /contact are picked
-      // up automatically. A wildcard route rule does NOT work here: it marks
-      // routes prerenderable but never seeds the queue, so nothing is built.
+      // '/' seeds the crawl and the pages link to each other, so every route is
+      // found. A wildcard route rule doesn't work: it marks routes prerenderable
+      // but never seeds the queue, so nothing is built.
       routes: ['/'],
       crawlLinks: true,
     },
   },
 
   routeRules: {
-    // The résumé downloads are for people who are sent the link, so keep them
-    // out of search results. A header is the way to do that for files, which
-    // have no HTML head to carry a robots meta tag (the /resume page itself
-    // uses a robots meta tag).
+    // Keep the résumé downloads out of search results. Files have no HTML head
+    // for a robots meta tag, so use a header. The /resume page uses a meta tag.
     '/downloads/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
   },
 
@@ -44,10 +41,8 @@ export default defineNuxtConfig({
   modules: ['shadcn-nuxt', '@nuxtjs/color-mode'],
 
   colorMode: {
-    // The module defaults to classSuffix '-mode', which would put
-    // `dark-mode` on <html>. Tailwind's dark variant here is declared as
-    // `@custom-variant dark (&:is(.dark *))` and needs a bare `.dark`, so
-    // without this no dark styles apply at all.
+    // The module defaults to classSuffix '-mode', which would put `dark-mode` on
+    // <html>. Tailwind's dark variant needs a bare `.dark`.
     classSuffix: '',
     preference: 'system',
     fallback: 'dark',

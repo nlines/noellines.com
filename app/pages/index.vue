@@ -6,9 +6,8 @@ useHead({
   titleTemplate: '%s',
 })
 
-// Each title is a verb phrase that completes the "What I do" heading, followed
-// by a short assertive statement and one line of proof. Kept general, with no
-// internal tool names and no team or usage figures.
+// Each title is a verb phrase completing the "What I do" heading, followed by a
+// short statement and one line of proof.
 const highlights = [
   {
     title: 'Build the foundations.',
@@ -31,10 +30,8 @@ const featuredProjects = projects.filter(project => project.featured)
 <template>
   <HomeHero />
 
-  <!-- Below the hero: three outcome cards on the page, then a teaser of three
-       projects on a tinted band. The closing call to action lives in the site
-       footer. The page also needs this height for the hero's scroll-driven
-       motion. -->
+  <!-- Below the hero: outcome cards on the page, then the projects teaser on a
+       tinted band. The page needs this height for the hero's scroll motion. -->
   <section class="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-20 sm:pb-24">
     <div class="flex items-baseline justify-between gap-4">
       <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
