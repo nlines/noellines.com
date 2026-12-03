@@ -101,9 +101,9 @@ The Home hero is a large portrait with an oversized headline overlapping it, on 
 - **Portrait:** a full photo rather than a cutout. Its own background is already near-black, so it is faded into the page with gradients (and an image mask on the left edge) instead of being masked out. Right-anchored on desktop so the headline overlaps the arm and shoulder, not the face. The hero is forced dark in every mode by design: the portrait is a dark, warm-lit photo and would fade into a light page.
 - **Motion:** CSS only, no animation library. Scroll-driven animations (`animation-timeline: scroll()` / `view()`) are supported in all three engines by default: Chrome 115, Safari 26 and Firefox 159 (current stable is 160, per MDN's compat data). Older Firefox will not animate, so it is a progressive enhancement: content must be fully visible with no animation, wrap rules in `@supports (animation-timeline: scroll())`, and honour `prefers-reduced-motion`.
 - **Fallback:** a more conservative hero — a dark, single-accent layout with a framed portrait at lower right and the headline beside it rather than over it. The retreat position if the overlapping-headline approach gets out of hand.
-- **Deferred:** alternating section bands and a masonry Projects grid. The grid needs real project imagery.
+- **Deferred:** a masonry Projects grid. It needs real project imagery.
 
-Status: built, with the portrait and the headline "Engineer / Builder / Technologist" in Inter at weight 650. Each word turns the primary orange under a mouse pointer. A condensed display face and Sora were both tried and dropped in favour of Inter. Still open: how the translucent header looks over the photo in light mode, and the section bands below the hero.
+Status: built, with the portrait and the headline "Engineer / Builder / Technologist" in Inter at weight 650. Each word turns the primary orange under a mouse pointer. A condensed display face and Sora were both tried and dropped in favour of Inter. The translucent header over the photo in light mode was reviewed and kept as it is. Below the hero, "What I've built" sits on a tinted band.
 
 ### Cost of the shadcn workaround
 
@@ -159,8 +159,11 @@ The warnings are dev-only (stripped from production builds), so this is noise ra
 - **Light mode reviewed on every page.** Home, About, Projects, Contact, Résumé, the mobile menu and the footer were checked at desktop and phone widths. One bug came out of it: on Contact, the value text stayed muted grey on the dark hover fill (1.37:1), so it now takes the row's hover colour (8.1:1). Anything with muted text inside a hover fill needs the same treatment.
 - **Generators live in `scripts/`,** documented in `scripts/README.md`: the résumé PDF (the `/resume` page printed from a production build), the Word file, and the link-preview image. Regenerate the résumé files together with the page, and the image when the headline's look changes.
 - **The footer year is corrected in the browser,** with the same `useState` and `onMounted` pattern as the About years figure, so no rebuild is needed on 1 January.
+- **Header over the photo in light mode stays as is.** The translucent header looks greyer over the hero portrait in light mode, and that was reviewed and kept on purpose. The header remains a bar above the hero.
+- **One section band, on Home, under "What I've built".** The band is its own token (`--band` in `tailwind.css`): `#efe9dd` in light, a step darker than the eggshell, and `#0e0e0d` in dark, set darker than the page so the cards on it stand out (a lighter band flattened them). There is no hairline border, because one under the hero broke the photo's fade into the page; the footer's call to action brings its own top border. The "What I do" section stays on the plain page, so the page runs hero, page, band, call to action. Other pages get no bands for now, because their content doesn't warrant them: each is a single short section. If a page gains additional sections, give it bands then, alternating with the page colour as on Home and using the same `--band` token. The hero's bottom fade was lengthened (46% of the hero height from `md` up) and eased in six steps, so the photo dissolves instead of ending in a visible edge. In dark mode it fades to the page colour, which is also the "What I do" background, so the two meet without a seam.
+- **Tighter space above the Home section titles.** The sections under the hero had 96 to 128px of padding above "What I do" and "What I've built". They now have 64px (80px from `sm` up) above the title, and the same inside the band.
+- **The hero stays dark all the way down in light mode.** A light-coloured fade to the eggshell was tried and dropped: it needed extra bottom padding, washed out the buttons and looked worse than the clean edge of the dark hero against the light page.
 
 ## Open items
 
-- **Header over the photo in light mode:** the translucent header turns a murky grey over the hero portrait. Accepted for now.
-- **Section bands and a masonry Projects grid:** deferred. The grid needs real project imagery.
+- **Masonry Projects grid:** deferred. It needs real project imagery.

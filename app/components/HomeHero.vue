@@ -23,9 +23,12 @@ import { buttonVariants } from '@/components/ui/button'
            with the photo, the section's overflow clip would cut the fade
            short and leave a hard edge. The edge masks live on this static
            wrapper, not the moving <img>: a mask on a transformed element left
-           a faint line at the section's bottom edge while scrolling. -->
+           a faint line at the section's bottom edge while scrolling. From `md`
+           up the frame also stops three pixels short of the section's bottom:
+           the photo's own last pixel row otherwise showed as a faint line
+           under the strip below. -->
       <div
-        class="hero-frame absolute top-0 right-0 h-[80%] w-full max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-full md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/.5)_9%,rgb(0_0_0/.8)_22%,black_42%)]"
+        class="hero-frame absolute top-0 right-0 h-[80%] w-full max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-[calc(100%-3px)] md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/.5)_9%,rgb(0_0_0/.8)_22%,black_42%)]"
       >
         <img
           src="/images/hero-portrait-1200.jpg"
@@ -57,7 +60,7 @@ import { buttonVariants } from '@/components/ui/button'
            left gradient still keeps the headline legible, and the bottom one
            hands the hero off to the next section. -->
       <div class="absolute inset-0 bg-gradient-to-r from-background via-background/15 via-25% to-transparent to-48% max-md:hidden" />
-      <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent md:h-[30%] md:via-background/55 md:[mask-image:linear-gradient(to_right,transparent_10%,black_50%)]" />
+      <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent md:h-[46%] md:bg-[linear-gradient(to_top,var(--background)_0%,color-mix(in_oklab,var(--background)_92%,transparent)_14%,color-mix(in_oklab,var(--background)_72%,transparent)_32%,color-mix(in_oklab,var(--background)_42%,transparent)_52%,color-mix(in_oklab,var(--background)_16%,transparent)_76%,transparent_100%)] md:[mask-image:linear-gradient(to_right,transparent_10%,black_50%)]" />
 
       <!-- A solid strip over the last few pixels. The photo is transformed on
            scroll, and where a transformed layer meets the section's overflow

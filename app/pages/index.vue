@@ -31,10 +31,11 @@ const featuredProjects = projects.filter(project => project.featured)
 <template>
   <HomeHero />
 
-  <!-- Below the hero: three outcome cards, then a teaser of three projects.
-       The closing call to action now lives in the site footer. The page also
-       needs this height for the hero's scroll-driven motion. -->
-  <section class="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
+  <!-- Below the hero: three outcome cards on the page, then a teaser of three
+       projects on a tinted band. The closing call to action lives in the site
+       footer. The page also needs this height for the hero's scroll-driven
+       motion. -->
+  <section class="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-20 sm:pb-24">
     <div class="flex items-baseline justify-between gap-4">
       <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
         What I do
@@ -68,24 +69,25 @@ const featuredProjects = projects.filter(project => project.featured)
     </ul>
   </section>
 
-  <!-- No top padding: the section above already leaves the gap. -->
-  <section class="mx-auto w-full max-w-6xl px-6 pb-24 sm:pb-32">
-    <div class="flex items-baseline justify-between gap-4">
-      <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
-        What I've built
-      </h2>
-      <NuxtLink
-        to="/projects"
-        class="rounded-sm text-sm font-medium text-amber-700 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-primary"
-      >
-        See all projects
-      </NuxtLink>
-    </div>
+  <section class="bg-band">
+    <div class="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="text-sm font-medium tracking-widest text-muted-foreground uppercase">
+          What I've built
+        </h2>
+        <NuxtLink
+          to="/projects"
+          class="rounded-sm text-sm font-medium text-amber-700 underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:text-primary"
+        >
+          See all projects
+        </NuxtLink>
+      </div>
 
-    <ul class="mt-8 grid gap-4 md:grid-cols-3">
-      <li v-for="project in featuredProjects" :key="project.title">
-        <ProjectCard :project="project" />
-      </li>
-    </ul>
+      <ul class="mt-8 grid gap-4 md:grid-cols-3">
+        <li v-for="project in featuredProjects" :key="project.title">
+          <ProjectCard :project="project" />
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
