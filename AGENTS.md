@@ -39,7 +39,7 @@ The README explains why. Don't re-investigate the `skipExtendsCheck` option, whi
 - `app/utils/contacts.ts`: the contact links.
 - `app/data/resume.json`: the résumé text. The `/resume` page renders it, and the PDF and Word downloads are generated from it.
 - `app/assets/css/tailwind.css`: all colour tokens, light and dark, including the card presets and `--button-hover`. Change colours here, not in components.
-- `ui-plan.md`: theme and navigation decisions, with a Decisions Log. Update it when a design decision is made.
+- `ui-plan.md`: design decisions and build notes (theme, hero, Home layout, shadcn trade-offs), with a Decisions Log. Update it when a design decision is made.
 - `scripts/`: generators for the résumé PDF and Word files and the link-preview image. See `scripts/README.md`.
 
 ## Conventions
