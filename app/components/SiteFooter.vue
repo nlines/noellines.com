@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { buttonVariants } from '@/components/ui/button'
 
-// Evaluated at build time for prerendered routes, which is fine — the site
-// is rebuilt on every deploy.
-const year = new Date().getFullYear()
+// The page is prerendered, so the HTML carries the year of the build. `useState`
+// hands that same value to the browser, so hydration sees no difference, and
+// `onMounted` then swaps in the visitor's current year. A build from last year
+// therefore shows the right year from 1 January, with no hydration mismatch.
+// This is the same pattern as the years-of-experience figure on the About page.
+const currentYear = () => new Date().getFullYear()
+const year = useState('footer-year', currentYear)
+onMounted(() => {
+  year.value = currentYear()
+})
 
 // `contacts` comes from app/utils/contacts.ts.
 const email = contacts.find(c => c.label === 'Email')

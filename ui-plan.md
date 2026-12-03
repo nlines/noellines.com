@@ -154,13 +154,13 @@ The warnings are dev-only (stripped from production builds), so this is noise ra
 - **Nav order: Home, Projects, About, Contact.** Work before story; About stays reachable from Home through a "More about me" link.
 - **Résumé page at `/resume`, linked from the footer, `noindex`.** Public content follows two rules: no phone number or location, and no team or usage figures or internal tool names. The text lives in one data file and the PDF and Word downloads are generated from it.
 - **Closing call to action lives in the footer,** so it appears on every page. The About page's own button was removed as redundant.
-- **Link-preview image (`og-image.jpg`) is redrawn when the headline's look changes,** so shared links match the site. Platforms refresh their cached copy on their own schedule; the URL is not versioned.
+- **Link-preview image (`og-image.jpg`) is redrawn when the headline's look changes,** so shared links match the site. Platforms refresh their cached copy on their own schedule; the URL is not versioned. The template and render script are in `scripts/og`.
 - **Releases are tagged milestones, not every merge.** SemVer-style tags (`v1.0.0`) on `main`, with major for a redesign, minor for a new page or feature, and patch only when a fixed point is wanted. Dates in the changelog are ISO (`YYYY-MM-DD`). Each tag gets a GitHub Release. The steps are in the README's Release Process.
+- **Light mode reviewed on every page.** Home, About, Projects, Contact, Résumé, the mobile menu and the footer were checked at desktop and phone widths. One bug came out of it: on Contact, the value text stayed muted grey on the dark hover fill (1.37:1), so it now takes the row's hover colour (8.1:1). Anything with muted text inside a hover fill needs the same treatment.
+- **Generators live in `scripts/`,** documented in `scripts/README.md`: the résumé PDF (the `/resume` page printed from a production build), the Word file, and the link-preview image. Regenerate the résumé files together with the page, and the image when the headline's look changes.
+- **The footer year is corrected in the browser,** with the same `useState` and `onMounted` pattern as the About years figure, so no rebuild is needed on 1 January.
 
 ## Open items
 
-- **Light-mode review:** Home, About and Projects are reviewed. Contact, Résumé, the mobile menu and the footer are not.
 - **Header over the photo in light mode:** the translucent header turns a murky grey over the hero portrait. Accepted for now.
-- **Footer year:** computed at build time, so it shows the old year after 1 January until the next deploy.
-- **Résumé and link-preview generators:** the scripts that make the PDF, the Word file and the link-preview image are not in the repo yet.
 - **Section bands and a masonry Projects grid:** deferred. The grid needs real project imagery.
