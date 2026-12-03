@@ -1,11 +1,9 @@
 /**
- * Sets a page's title everywhere it shows up: the browser tab, and the title
- * in link previews (Open Graph and Twitter cards).
+ * Sets a page's title for the browser tab and for link previews.
  *
- * `title` goes through the site-wide `%s · Noel Lines` template for the tab,
- * and the same text is written out in full for the preview tags, because
- * those tags don't apply the template. Home doesn't use this: its title is
- * the tagline on its own, set directly in pages/index.vue.
+ * `title` goes through the site-wide `%s · Noel Lines` template for the tab.
+ * Preview tags don't apply the template, so the full text is written out for
+ * them. Home sets its own title in pages/index.vue.
  */
 export function usePageTitle(title: string) {
   const full = `${title} · Noel Lines`

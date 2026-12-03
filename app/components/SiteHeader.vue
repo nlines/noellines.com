@@ -12,14 +12,13 @@ const route = useRoute()
 const open = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
 
-// Routes are flat, so an exact match is right for every link — '/' would
-// prefix-match every route if we used NuxtLink's default active class.
+// Routes are flat, so match exactly: NuxtLink's default prefix match would mark
+// '/' active on every page.
 const isActive = (to: string) => route.path === to
 
 const closeMenu = () => {
   open.value = false
-  // Closing hides the panel, so focus would otherwise fall to <body> and a
-  // keyboard user would have to tab from the top of the page again.
+  // Hiding the panel would drop focus to <body>, so return it to the trigger.
   menuButton.value?.focus()
 }
 
@@ -27,8 +26,8 @@ const onEscape = (event: KeyboardEvent) => {
   if (event.key === 'Escape') closeMenu()
 }
 
-// Bound to the document rather than the header so Escape still works when
-// focus has moved outside the menu, and only attached while it is open.
+// Bound to the document so Escape works when focus is outside the menu, and
+// attached only while the menu is open.
 watch(open, (isOpen) => {
   if (isOpen) document.addEventListener('keydown', onEscape)
   else document.removeEventListener('keydown', onEscape)
@@ -38,11 +37,8 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onEscape)
 })
 
-// Navigating closes the menu without restoring focus to the trigger, since
-// the user is moving to a new page rather than dismissing the menu. Note
-// nothing currently moves focus on route change either, so a keyboard user
-// who activates a link here lands back at <body>; worth revisiting if route
-// focus management is added site-wide.
+// Navigating closes the menu without refocusing the trigger, since the user is
+// leaving the page.
 watch(() => route.path, () => {
   open.value = false
 })

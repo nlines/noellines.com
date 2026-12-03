@@ -66,6 +66,10 @@ Checkout the [deployment documentation](https://nuxt.com/docs/getting-started/de
 
 Generators for files that are committed but made outside the Nuxt build (the résumé PDF and Word files, and the link-preview image) live in [`scripts/`](scripts/README.md), with instructions for re-running them.
 
+## Design
+
+Design decisions, the reasons behind them and the gotchas found while building are in [`ui-plan.md`](ui-plan.md).
+
 ## Commit Conventions
 
 Commits in this project follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/):

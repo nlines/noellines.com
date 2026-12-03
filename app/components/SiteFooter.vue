@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { buttonVariants } from '@/components/ui/button'
 
-// The page is prerendered, so the HTML carries the year of the build. `useState`
-// hands that same value to the browser, so hydration sees no difference, and
-// `onMounted` then swaps in the visitor's current year. A build from last year
-// therefore shows the right year from 1 January, with no hydration mismatch.
-// This is the same pattern as the years-of-experience figure on the About page.
+// The prerendered HTML carries the build year. `useState` hands it to the
+// browser so hydration matches, then `onMounted` swaps in the visitor's current
+// year. Same pattern as the years figure on the About page.
 const currentYear = () => new Date().getFullYear()
 const year = useState('footer-year', currentYear)
 onMounted(() => {
@@ -19,9 +17,8 @@ const linkedin = contacts.find(c => c.label === 'LinkedIn')
 
 <template>
   <footer>
-    <!-- A closing call to action on every page. Text and buttons sit side by
-         side only from `lg`: with three buttons, `md` is too narrow to hold
-         them on one row beside the text, so they wrapped onto a second row. -->
+    <!-- Closing call to action. Text and buttons sit side by side only from
+         `lg`; at `md` three buttons wrap onto a second row. -->
     <div class="border-t border-border bg-card/50">
       <div class="mx-auto flex w-full max-w-6xl flex-col gap-8 px-6 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
         <div>

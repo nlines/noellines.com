@@ -9,11 +9,11 @@ import {
   DropdownMenuTrigger,
 } from 'reka-ui'
 
+// `preference` is the user's pick and what the radio group binds to. `value` is
+// what it resolves to, which differs between server and client, so rendering
+// doesn't use it.
 const colorMode = useColorMode()
 
-// `preference` is what the user picked and what the radio group binds to.
-// `value` is what that resolves to once 'system' is read — deliberately not
-// used for rendering, since it differs between server and client.
 const options = [
   { value: 'light', label: 'Light', icon: Sun },
   { value: 'dark', label: 'Dark', icon: Moon },
@@ -27,10 +27,8 @@ const options = [
       aria-label="Change theme"
       class="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
-      <!-- Both icons are rendered and CSS picks one from the `.dark` class
-           the colour-mode module puts on <html> before paint. That keeps the
-           trigger identical on server and client, so there is no hydration
-           mismatch to work around and no need to defer behind ClientOnly. -->
+      <!-- Both icons render and CSS picks one from the `.dark` class the module
+           sets before paint, so server and client markup match. -->
       <Sun class="size-5 dark:hidden" />
       <Moon class="hidden size-5 dark:block" />
     </DropdownMenuTrigger>
@@ -51,10 +49,9 @@ const options = [
             <component :is="option.icon" class="size-4" />
             {{ option.label }}
 
-            <!-- Amber marker rather than amber text, matching the nav: the
-                 accent sits below the contrast floor for label-sized copy,
-                 but a decorative dot carries no such requirement. The radio
-                 item already exposes its checked state to assistive tech. -->
+            <!-- A dot rather than amber text, which is below the contrast floor
+                 at label size. The radio item already exposes its checked
+                 state to assistive tech. -->
             <span
               v-if="colorMode.preference === option.value"
               aria-hidden="true"

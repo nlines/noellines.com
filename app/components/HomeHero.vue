@@ -3,29 +3,23 @@ import { buttonVariants } from '@/components/ui/button'
 </script>
 
 <template>
-  <!-- The hero is always dark, whichever mode the rest of the site is in.
-       Putting `.dark` on the section re-resolves every colour token inside it
-       to the dark palette (the tokens are CSS variables defined on `.dark`),
-       and `dark:` utilities match because they are keyed off an ancestor
-       `.dark`. This is a scaffold-time assumption: the portrait is a dark,
-       warm-lit photo, so forcing the hero dark avoids it fading into a white
-       page in light mode. Revisit once light mode has a considered treatment. -->
+  <!-- Always dark, in either theme: `.dark` on the section re-resolves the
+       colour tokens inside it to the dark palette. The portrait is dark and
+       would fade into a light page. -->
   <section
     class="dark relative isolate flex min-h-[calc(100svh-4rem)] flex-col justify-end overflow-hidden bg-background text-foreground"
   >
-    <!-- Portrait. Not a cutout: the photo's own background is already near
-         the page background, so it is faded into it with gradients rather
-         than masked. Right-anchored on desktop so the headline can overlap
-         the figure's arm and shoulder without covering the face. -->
+    <!-- Portrait. Its own background is near the page colour, so gradients fade
+         it in rather than masking it out. Right-anchored on desktop so the
+         headline overlaps the arm and shoulder, not the face. -->
     <div class="absolute inset-0 -z-10">
-      <!-- Only the <img> moves with scroll. The gradients below stay put, so
-           the bottom fade always sits at the section edge; if they travelled
-           with the photo, the section's overflow clip would cut the fade
-           short and leave a hard edge. The edge masks live on this static
-           wrapper, not the moving <img>: a mask on a transformed element left
-           a faint line at the section's bottom edge while scrolling. -->
+      <!-- Only the <img> moves on scroll. The gradients below stay put so the
+           bottom fade stays at the section edge. The edge masks sit on this
+           static wrapper, because a mask on a transformed element leaves a
+           faint line. From `md` the frame stops 3px short of the bottom so the
+           photo's last pixel row can't show as a line under the strip below. -->
       <div
-        class="hero-frame absolute top-0 right-0 h-[80%] w-full max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-full md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/.5)_9%,rgb(0_0_0/.8)_22%,black_42%)]"
+        class="hero-frame absolute top-0 right-0 h-[80%] w-full max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent)] md:h-[calc(100%-3px)] md:w-[78%] md:[mask-image:linear-gradient(to_right,transparent,rgb(0_0_0/.5)_9%,rgb(0_0_0/.8)_22%,black_42%)]"
       >
         <img
           src="/images/hero-portrait-1200.jpg"
@@ -44,25 +38,19 @@ import { buttonVariants } from '@/components/ui/button'
         >
       </div>
 
-      <!-- Below `md` the photo stops short of the section bottom, so a section
-           level gradient cannot hide its edge; it is masked to transparent
-           instead (see the wrapper classes). From `md` up it runs the full height
-           and the gradients below do the work. The photo covers the right 78%,
-           so a section-wide gradient can't hide its left edge: from `md` up
-           the wrapper is masked to fade in from that edge, in several soft steps.
-
-           The photo is anchored left (`object-[0%_...]`) so the lit PC case at
-           its bottom-left stays in frame. To keep that case visible, the left
-           gradient is light and the bottom fade is held back on the left. The
-           left gradient still keeps the headline legible, and the bottom one
-           hands the hero off to the next section. -->
+      <!-- Below `md` the photo stops short of the bottom, so it is masked to
+           transparent (wrapper classes) instead of relying on a section
+           gradient. From `md` it covers the right 78% and the wrapper mask fades
+           it in from its left edge. The left gradient keeps the headline
+           legible. The bottom fade hands off to the next section and is held
+           back on the left, so the lit PC case at the photo's bottom-left stays
+           in frame (the photo is anchored left for the same reason). -->
       <div class="absolute inset-0 bg-gradient-to-r from-background via-background/15 via-25% to-transparent to-48% max-md:hidden" />
-      <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent md:h-[30%] md:via-background/55 md:[mask-image:linear-gradient(to_right,transparent_10%,black_50%)]" />
+      <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-background via-background/80 to-transparent md:h-[46%] md:bg-[linear-gradient(to_top,var(--background)_0%,color-mix(in_oklab,var(--background)_92%,transparent)_14%,color-mix(in_oklab,var(--background)_72%,transparent)_32%,color-mix(in_oklab,var(--background)_42%,transparent)_52%,color-mix(in_oklab,var(--background)_16%,transparent)_76%,transparent_100%)] md:[mask-image:linear-gradient(to_right,transparent_10%,black_50%)]" />
 
-      <!-- A solid strip over the last few pixels. The photo is transformed on
-           scroll, and where a transformed layer meets the section's overflow
-           clip the browser can leave a one-pixel line of it showing through
-           even under a fully opaque gradient stop. -->
+      <!-- Solid strip over the last pixels: where the transformed photo meets
+           the section's overflow clip, a one-pixel line can show through even
+           an opaque gradient. -->
       <div class="absolute inset-x-0 bottom-0 h-[3px] bg-background" />
     </div>
 
@@ -71,12 +59,8 @@ import { buttonVariants } from '@/components/ui/button'
         Hello, I'm Noel Lines
       </p>
 
-      <!-- Sized to overlap the portrait on desktop; each role breaks onto its
-           own line. Each word turns the primary orange under a mouse pointer.
-           `w-fit` keeps the hover area to the word itself rather than the full
-           line, and the `hover:` variant only applies on devices that hover.
-           `cursor-default` keeps the arrow pointer over the words instead of the
-           text I-beam. -->
+      <!-- Each role on its own line. `w-fit` limits the hover area to the word,
+           and `cursor-default` keeps the arrow instead of the text I-beam. -->
       <h1 class="hero-headline cursor-default text-[clamp(3.25rem,11.5vw,8.5rem)] leading-[1.12] font-[650] tracking-[-0.04em] text-balance">
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Engineer</span>
         <span class="block w-fit transition-colors duration-200 hover:text-primary">Builder</span>
@@ -96,10 +80,8 @@ import { buttonVariants } from '@/components/ui/button'
 </template>
 
 <style scoped>
-/* Scroll motion is pure CSS and a progressive enhancement: with no support, or
-   with reduced motion requested, none of this applies and the hero is simply
-   static. Nothing is hidden or faded to zero, so content never depends on it.
-   Browsers without scroll-driven animations (Firefox before 159) skip it. */
+/* Scroll motion is a progressive enhancement: without support, or with reduced
+   motion, none of it applies. Nothing is hidden, so content never depends on it. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .hero-photo {
@@ -117,14 +99,12 @@ import { buttonVariants } from '@/components/ui/button'
   }
 }
 
-/* From `md` up the photo is height-bound: it is scaled to the section's
-   height and cropped to its box, so how much of the face survives depends on
-   the viewport's aspect ratio. A fixed object-position cuts the face off
-   on tall narrow screens (a portrait tablet), so the offset is computed from
-   the box instead: aim the face (about 53% across the photo) at 62% across
-   the box, never leaving a gap at either edge. The wide case clamps back to 0,
-   which is the left anchor the desktop layout wants. The `object-[0%_20%]`
-   utility stays as the fallback where container query units are missing. */
+/* From `md` the photo is height-bound, so how much of the face survives
+   depends on the aspect ratio, and a fixed object-position cuts it off on tall
+   narrow screens. Compute the offset from the box instead: aim the face (about
+   53% across the photo) at 62% across the box, leaving no gap at either edge.
+   Wide screens clamp back to 0, the left anchor. The `object-[0%_20%]` utility
+   is the fallback without container query units. */
 @media (min-width: 768px) {
   @supports (width: 1cqw) {
     .hero-frame {
@@ -143,8 +123,8 @@ import { buttonVariants } from '@/components/ui/button'
   }
 }
 
-/* The photo drifts down and eases in slowly while the headline lifts away
-   faster, so the overlap shifts as you scroll. */
+/* The photo drifts down slowly while the headline lifts faster, so the overlap
+   shifts on scroll. */
 @keyframes hero-photo-drift {
   to {
     transform: translateY(9%) scale(1.07);

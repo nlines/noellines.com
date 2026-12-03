@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Home**
 
 - A full-bleed dark hero: the portrait with a large "Engineer / Builder / Technologist" headline overlapping it. Each word turns the primary orange under a mouse pointer. The portrait ships in three sizes and keeps the face in view across screen sizes, and its scroll motion is CSS only, skipped under reduced motion and in browsers without support.
-- A "What I do" section of three cards, and a "What I've built" teaser of three projects.
+- A "What I do" section of three cards, and a "What I've built" teaser of three projects on a tinted band. The hero's photo fades into the page over a longer, smoother gradient.
 
 **About**
 

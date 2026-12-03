@@ -8,9 +8,8 @@ export interface Project {
   featured?: boolean
 }
 
-// Described generically on purpose: no employer product names and no client
-// names. The list runs most recent first, and `featured` marks the three shown
-// on Home, in the same order.
+// Described generically: no employer product or client names. Most recent first;
+// `featured` marks the three shown on Home, in the same order.
 export const projects: Project[] = [
   {
     title: 'AI security remediation agents',
