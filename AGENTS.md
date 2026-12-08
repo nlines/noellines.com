@@ -58,7 +58,7 @@ The README explains why. Don't re-investigate the `skipExtendsCheck` option, whi
 The repository and the site are public, so keep these out of code, comments, docs, commit messages and PR text:
 
 - Employer product names and client names. Projects are described generically.
-- Credentials, tokens and personal contact details beyond what the Contact page already shows.
+- Credentials, tokens and personal contact details beyond what the Contact page already shows. The public email is the `contact@noellines.com` alias, never a personal address.
 - Names of other sites used for design inspiration.
 
 ## Generated files
