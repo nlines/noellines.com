@@ -1,12 +1,13 @@
 {
   "name": "Noel Lines",
+  "careerStartYear": 2012,
   "headline": "Senior Software Engineer — Platform Engineering · Application Development · DevSecOps · Agentic AI",
   "contact": [
     { "label": "Email", "value": "contact@noellines.com", "href": "mailto:contact@noellines.com" },
     { "label": "LinkedIn", "value": "linkedin.com/in/noel-lines", "href": "https://www.linkedin.com/in/noel-lines/" },
     { "label": "Website", "value": "noellines.com", "href": "https://www.noellines.com" }
   ],
-  "summary": "Senior software engineer with over a decade of experience, now focused on platform engineering, DevSecOps and agentic AI. Builds the infrastructure, CI/CD pipelines and AI-driven security automation that engineering teams depend on, including Terraform-managed AWS and Databricks infrastructure and agentic vulnerability-remediation tools. Deep C#/.NET background plus Python, with a consistent record of modernizing legacy systems without disrupting the business.",
+  "summary": "Senior software engineer with {years} years of experience, now focused on platform engineering, DevSecOps and agentic AI. Builds the infrastructure, CI/CD pipelines and AI-driven security automation that engineering teams depend on, including Terraform-managed AWS and Databricks infrastructure and agentic vulnerability-remediation tools. Deep C#/.NET background plus Python, with a consistent record of modernizing legacy systems without disrupting the business.",
   "experience": [
     {
       "role": "Senior Software Engineer",

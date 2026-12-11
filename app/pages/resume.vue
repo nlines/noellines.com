@@ -4,7 +4,8 @@ import { buttonVariants } from '@/components/ui/button'
 
 // The text lives in app/data/resume.json. The PDF and Word downloads in
 // public/downloads/ are generated from the same file, so regenerate all three
-// together.
+// together. The summary's `{years}` is the same figure as on the About page; the
+// downloads fix it at the year they are generated.
 interface Job {
   role: string
   company: string
@@ -16,6 +17,9 @@ interface Job {
 const resume = data as typeof data & { experience: Job[] }
 
 usePageTitle('Résumé')
+
+const years = useYearsOfExperience()
+const summary = computed(() => resume.summary.replace('{years}', String(years.value)))
 
 // Kept out of search results. The downloads are marked noindex in nuxt.config.ts.
 useHead({ meta: [{ name: 'robots', content: 'noindex' }] })
@@ -59,7 +63,7 @@ const docxUrl = '/downloads/noel-lines-resume.docx'
       Summary
     </h2>
     <p class="mt-4 text-muted-foreground">
-      {{ resume.summary }}
+      {{ summary }}
     </p>
 
     <h2 class="resume-heading">
