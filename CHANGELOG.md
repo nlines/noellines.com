@@ -34,7 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Résumé**
 
-- A readable résumé at `/resume`, linked from the footer, with PDF and Word downloads. The text lives in one data file and both downloads are generated from it. The page and the downloads are kept out of search results, and the page prints on white even from dark mode.
+- A readable résumé at `/resume`, linked from the footer, with PDF and Word downloads. The text lives in one data file and both downloads are generated from it. The years of experience in its summary match the About page. The page and the downloads are kept out of search results, and the page prints on white even from dark mode.
 
 **Look and feel**
 

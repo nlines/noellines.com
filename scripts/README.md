@@ -6,7 +6,7 @@ Generators for files that are committed to the repo but made outside the Nuxt bu
 
 ## Résumé downloads
 
-The résumé text lives in [`app/data/resume.json`](../app/data/resume.json). The `/resume` page renders it, and the two downloads in `public/downloads/` are generated from it. **Regenerate all three together** whenever the data or the résumé page's print styles change, or the downloads fall out of step with the page.
+The résumé text lives in [`app/data/resume.json`](../app/data/resume.json). The `/resume` page renders it, and the two downloads in `public/downloads/` are generated from it. **Regenerate all three together** whenever the data or the résumé page's print styles change, or the downloads fall out of step with the page. The summary's years-of-experience figure is computed from `careerStartYear` when the downloads are generated, so regenerate them each January too.
 
 **PDF** is the `/resume` page printed from a production build, so it uses the site's print styles (white sheet, about two pages) and its font:
 

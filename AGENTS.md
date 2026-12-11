@@ -65,7 +65,7 @@ The repository and the site are public, so keep these out of code, comments, doc
 
 These are committed but not made by the Nuxt build, and they go stale if their source changes:
 
-- `public/downloads/noel-lines-resume.pdf` and `.docx`: regenerate with the scripts whenever `app/data/resume.json` or the résumé page's print styles change, and regenerate all three together.
+- `public/downloads/noel-lines-resume.pdf` and `.docx`: regenerate with the scripts whenever `app/data/resume.json` or the résumé page's print styles change, and regenerate all three together. The summary's years-of-experience figure is fixed when they are generated, so regenerate them each January too.
 - `public/images/og-image.jpg`: regenerate when the hero headline's look changes.
 
 ## Releases

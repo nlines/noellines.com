@@ -3,15 +3,7 @@ import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRo
 
 usePageTitle('About')
 
-// Whole years since January 2012, so the count rises each 1 January. The
-// prerendered HTML carries the build-day figure. `useState` hands it to the
-// browser so hydration matches, then `onMounted` swaps in the visitor's figure.
-const careerStartYear = 2012
-const currentYears = () => new Date().getFullYear() - careerStartYear
-const yearsOfExperience = useState('years-of-experience', currentYears)
-onMounted(() => {
-  yearsOfExperience.value = currentYears()
-})
+const yearsOfExperience = useYearsOfExperience()
 
 // Career arc, oldest first, one job per step. The last is current and gets the
 // accent rule.

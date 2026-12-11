@@ -5,9 +5,10 @@ Usage (from anywhere; paths default to the repo's):
 
 Defaults: app/data/resume.json -> public/downloads/noel-lines-resume.docx
 Needs python-docx (see requirements.txt). The PDF comes from build-pdf.sh, and
-the page itself reads the same JSON, so regenerate all three together.
+the page itself reads the same JSON, so regenerate all three together. The
+summary's years figure is fixed at the year of generation.
 """
-import json, sys
+import datetime, json, sys
 from pathlib import Path
 from docx import Document
 from docx.enum.text import WD_TAB_ALIGNMENT
@@ -68,7 +69,8 @@ for i, c in enumerate(d["contact"]):
     if i: p.add_run("  ·  ")
     hyperlink(p, c["value"], c["href"])
 
-heading("Summary"); doc.add_paragraph(d["summary"])
+years = datetime.date.today().year - d["careerStartYear"]
+heading("Summary"); doc.add_paragraph(d["summary"].replace("{years}", str(years)))
 
 heading("Experience")
 width = sec.page_width - sec.left_margin - sec.right_margin
