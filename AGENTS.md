@@ -50,7 +50,7 @@ The README explains why. Don't re-investigate the `skipExtendsCheck` option, whi
 - **Branches and PRs**: work on a branch off `main`, open a PR, and squash-merge. Never commit straight to `main`.
 - **Changelog**: user-visible changes go under `[Unreleased]` in `CHANGELOG.md`, in plain language for a visitor or reader, not a diary of how the work went. It is one end-state list grouped by bold labels, so describe how the site is, not each step. Dates are ISO (`YYYY-MM-DD`).
 - **Hover styles**: Tailwind gates `hover:` behind `@media (hover: hover)`, so they don't apply under touch emulation. Test hover in a desktop-width window.
-- **Browser-only values** (a year, an age figure) must not differ between server render and hydration. Use `useState` with an `onMounted` update, as `SiteFooter.vue` and `about.vue` do.
+- **Browser-only values** (a year, an age figure) must not differ between server render and hydration. Use `useState` with an `onMounted` update, as `SiteFooter.vue` and `useYearsOfExperience.ts` do.
 - **Contrast**: check text and background contrast in both themes when changing a colour. Light-mode hover states are the usual place for a miss.
 
 ## Public content
