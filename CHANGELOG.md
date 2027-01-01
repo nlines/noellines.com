@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2027-01-01
+
 ### Added
 
 **Pages and navigation**
@@ -53,6 +55,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - pnpm pinned through Corepack, and a README with setup, commit conventions and the release process.
 - Generators in `scripts/` for the résumé PDF and Word files and the link-preview image, so they can be re-run from the repo.
 - `AGENTS.md`, a project guide for coding agents and people (stack, commands, conventions, what stays out of a public repo), with a `CLAUDE.md` that imports it.
-- `ui-plan.md`, recording the theme and navigation decisions.
+- `ui-plan.md`, recording the design decisions and build notes.
 
-[Unreleased]: https://github.com/nlines/noellines.com/compare/main...HEAD
+[Unreleased]: https://github.com/nlines/noellines.com/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/nlines/noellines.com/releases/tag/v1.0.0
